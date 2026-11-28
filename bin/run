@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec mise x -- ruby -rbundler/setup -Ilib -rmurdoku -e 'Murdoku::CLI.start(ARGV)' -- "$@"

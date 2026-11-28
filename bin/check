@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# mise only puts command wrappers on PATH, so binstubs would pick the system Ruby.
+mise x -- ruby -rbundler/setup -S standardrb
+mise x -- ruby -rbundler/setup -S rake test
